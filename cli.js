@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 const pkg = require('./package.json');
-const { activateColor, activateMix, resetTerminal, listColors } = require('./src/colors');
+const { activateColor, activateMix, animateMixArt, resetTerminal, listColors } = require('./src/colors');
 const { renderAscii, isValidFont, getValidFonts, getValidEffects, previewFonts } = require('./src/ascii');
 const { startHackerMode, listThemes } = require('./src/hacker');
 const { showRainbowDemo, listPatterns } = require('./src/rainbow');
@@ -168,8 +168,14 @@ async function main() {
     const effectToUse = useMix ? 'mix' : useRainbow ? 'rainbow' : effect;
 
     try {
-      const result = await renderAscii(nameText, font, effectToUse, color, secondaryColor);
-      console.log('\n' + result + '\n');
+      const result = await renderAscii(nameText, font, 'none', null, secondaryColor);
+      if (useMix) {
+        console.log('\n');
+        animateMixArt(result);
+      } else {
+        const colored = await renderAscii(nameText, font, effectToUse, color, secondaryColor);
+        console.log('\n' + colored + '\n');
+      }
     } catch (err) {
       console.error(err.message);
       process.exit(1);

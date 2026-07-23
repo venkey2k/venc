@@ -63,12 +63,29 @@ function applyRainbow(text) {
   }).join('');
 }
 
-function applyMix(text) {
+function applyMix(text, offset = 0) {
   return text.split('').map((char, i) => {
     if (char === ' ' || char === '\n') return char;
-    const colorName = ALL_COLORS[i % ALL_COLORS.length];
+    const colorName = ALL_COLORS[(i + offset) % ALL_COLORS.length];
     return applyColor(colorName, char);
   }).join('');
+}
+
+function animateMixArt(art, speed = 120) {
+  process.stdout.write('\x1b[?25l');
+  let offset = 0;
+  const interval = setInterval(() => {
+    const output = art.split('\n').map(line => applyMix(line, offset)).join('\n');
+    process.stdout.write('\x1b[0m\x1b[H' + output);
+    offset++;
+  }, speed);
+
+  process.on('SIGINT', () => {
+    clearInterval(interval);
+    process.stdout.write('\x1b[0m\x1b[?25h\n');
+    process.exit(0);
+  });
+  return interval;
 }
 
 function applyGradient(text, startColor, endColor) {
@@ -150,6 +167,6 @@ function listColors() {
 
 module.exports = { 
   COLORS, COLOR_NAMES, BASIC_COLORS, ALL_COLORS,
-  getColor, applyColor, applyRainbow, applyMix, applyGradient,
+  getColor, applyColor, applyRainbow, applyMix, animateMixArt, applyGradient,
   activateColor, activateMix, resetTerminal, getRandomColor, listColors 
 };
