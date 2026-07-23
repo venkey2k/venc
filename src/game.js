@@ -141,7 +141,10 @@ function collides(px, py, obs) {
   const obsBottom = 0;
   const obsTop = -obs.height;
 
-  return playerRight > obsLeft && playerLeft < obsRight && playerBottom <= obsTop && playerTop >= obsBottom;
+  const hCollide = playerRight > obsLeft && playerLeft < obsRight;
+  const vCollide = playerBottom >= obsTop && playerTop <= obsBottom;
+
+  return hCollide && vCollide;
 }
 
 function render(state) {
@@ -172,8 +175,9 @@ function render(state) {
     }
   }
 
+  const displayBest = Math.max(state.score, state.highScore);
   const newBest = !state.gameOver && state.score > state.highScore;
-  const scoreStr = chalk.yellow(`SCORE: ${state.score}`) + '  ' + chalk.gray(`BEST: ${state.highScore}`);
+  const scoreStr = chalk.yellow(`SCORE: ${state.score}`) + '  ' + chalk.gray(`BEST: ${displayBest}`);
   const speedStr = chalk.cyan(`SPEED: ${state.speed}`);
   const header = `  ${scoreStr}  |  ${speedStr}  |  ${chalk.gray('[SPACE] jump [Q] quit')}`;
 
