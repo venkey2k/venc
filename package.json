@@ -1,0 +1,33 @@
+{
+  "name": "venc-cli",
+  "version": "2.0.0",
+  "description": "Terminal Customization CLI - Enhanced colors, ASCII art, hacker mode, and rainbow effects",
+  "main": "./cli.js",
+  "bin": {
+    "venc": "./cli.js"
+  },
+  "scripts": {
+    "start": "node cli.js",
+    "test": "echo 'Tests not implemented yet'"
+  },
+  "keywords": ["cli", "terminal", "colors", "ascii", "rainbow", "matrix", "hacker"],
+  "author": "Venkey",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/venkey2k/venc.git"
+  },
+  "bugs": {
+    "url": "https://github.com/venkey2k/venc/issues"
+  },
+  "homepage": "https://github.com/venkey2k/venc#readme",
+  "dependencies": {
+    "chalk": "^4.1.2",
+    "commander": "^9.4.1",
+    "figlet": "^1.5.2",
+    "inquirer": "^8.2.5"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
