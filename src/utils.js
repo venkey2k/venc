@@ -43,6 +43,9 @@ ${chalk.bold('ASCII Art:')}
   ${chalk.magenta('--2color <color>')}        Secondary color for gradient effect
   ${chalk.white('--preview')}               Preview all fonts
 
+${chalk.bold('Games:')}
+  ${chalk.magenta('--game, --jump')}          Jump runner game with scoring
+
 ${chalk.bold('Hacker Mode:')}
   ${chalk.green('-h, --hacker')}            Matrix-style hacker animation
   ${chalk.yellow('--fast')}                  Faster animation

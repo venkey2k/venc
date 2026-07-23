@@ -5,6 +5,7 @@ const { activateColor, activateMix, animateMixArt, resetTerminal, listColors } =
 const { renderAscii, isValidFont, getValidFonts, getValidEffects, previewFonts } = require('./src/ascii');
 const { startHackerMode, listThemes } = require('./src/hacker');
 const { showRainbowDemo, listPatterns } = require('./src/rainbow');
+const { startJumpGame } = require('./src/game');
 const { startInteractive } = require('./src/interactive');
 const { showHelp, showVersion, showInfo, handleUnknownOption } = require('./src/utils');
 
@@ -42,6 +43,7 @@ async function main() {
     if (arg === '--list-patterns') { listPatterns(); process.exit(0); }
 
     if (arg === '--preview') { longOptions.preview = true; continue; }
+    if (arg === '--game' || arg === '--jump') { longOptions.game = true; continue; }
 
     if (arg === '--mix') { longOptions.mix = true; continue; }
     if (arg === '--rainbow') { longOptions.rainbow = true; continue; }
@@ -180,6 +182,11 @@ async function main() {
       console.error(err.message);
       process.exit(1);
     }
+    return;
+  }
+
+  if (longOptions.game) {
+    startJumpGame();
     return;
   }
 

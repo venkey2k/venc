@@ -9,12 +9,14 @@ const {
 } = require('./ascii');
 const { startHackerMode, listThemes } = require('./hacker');
 const { showRainbowDemo, listPatterns } = require('./rainbow');
+const { startJumpGame } = require('./game');
 const { showHelp, showInfo, showBanner, logSuccess, logWarning } = require('./utils');
 
 const MAIN_MENU = [
   { name: '🎨  Change Color', value: 'color' },
   { name: '📝  Create ASCII Art', value: 'ascii' },
   { name: '💻  Hacker Mode', value: 'hacker' },
+  { name: '🎮  Jump Game', value: 'game' },
   { name: '🌈  Rainbow Mode', value: 'rainbow' },
   { name: '🔧  System Info', value: 'info' },
   { name: '♻️  Reset Terminal', value: 'reset' },
@@ -50,6 +52,9 @@ async function startInteractive() {
         case 'hacker':
           await askHacker();
           break;
+        case 'game':
+          startJumpGame();
+          break;
         case 'rainbow':
           await askRainbow();
           break;
@@ -68,7 +73,7 @@ async function startInteractive() {
           break;
       }
       
-      if (running && action !== 'hacker') {
+      if (running && action !== 'hacker' && action !== 'game') {
         console.log(''); // Spacing between actions
       }
     } catch (err) {
