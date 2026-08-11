@@ -11,6 +11,12 @@ A lightweight, fun terminal customization CLI tool with colors, ASCII art genera
 - **Interactive mode** — Menu-driven interface for all features
 - **Cross-platform** — Works on Windows, Linux, and macOS
 
+# venc-cli
+
+[![npm version](https://img.shields.io/npm/v/venc-cli)](https://www.npmjs.com/package/venc-cli)
+[![npm downloads](https://img.shields.io/npm/dw/venc-cli)](https://www.npmjs.com/package/venc-cli)
+[![License](https://img.shields.io/npm/l/venc-cli)](https://github.com/venkey2k/venc/blob/main/LICENSE)
+
 ## Requirements
 
 - Node.js >= 14
